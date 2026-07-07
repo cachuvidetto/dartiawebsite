@@ -1,0 +1,131 @@
+.footer {
+  background-color: var(--pcb-darker);
+  color: var(--text-primary);
+  padding: 0;
+  margin-top: 0;
+  position: relative;
+}
+
+/* Top copper trace */
+.topTrace {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, var(--copper-dim) 30%, var(--copper) 50%, var(--copper-dim) 70%, transparent 95%);
+  position: relative;
+  overflow: hidden;
+}
+
+.traceCurrentDot {
+  position: absolute;
+  width: 50px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--current-blue), transparent);
+  box-shadow: 0 0 8px var(--current-blue);
+  animation: footerTraceFlow 5s linear infinite;
+}
+
+@keyframes footerTraceFlow {
+  0% { left: -50px; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { left: calc(100% + 50px); opacity: 0; }
+}
+
+.footerContainer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.logoLink {
+  display: inline-flex;
+}
+
+.logoLink img {
+  filter: brightness(1.1);
+}
+
+.desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+/* Decorative solder dots */
+.solderRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 0.5rem;
+}
+
+.solderDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--copper-bright), var(--copper));
+  box-shadow: 0 0 4px var(--copper-glow);
+  animation: solderGlow 4s ease-in-out infinite;
+}
+
+@keyframes solderGlow {
+  0%, 80%, 100% { box-shadow: 0 0 3px var(--copper-glow); opacity: 0.5; }
+  90% { box-shadow: 0 0 8px var(--copper-bright); opacity: 1; }
+}
+
+.linksCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.colTitle {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  color: var(--copper);
+}
+
+.linksCol a {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.linksCol a:hover {
+  color: var(--copper-bright);
+}
+
+.footerBottom {
+  border-top: 1px solid rgba(200, 117, 51, 0.1);
+  padding-top: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 992px) {
+  .footerTop {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .footerTop {
+    grid-template-columns: 1fr;
+  }
+}

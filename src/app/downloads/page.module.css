@@ -1,0 +1,192 @@
+.main {
+  padding-top: 72px;
+}
+
+.hero {
+  padding: 4rem 0 2rem;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(229, 57, 53, 0.04), transparent 50%);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Download Section */
+.downloadSection {
+  padding-top: 2rem;
+}
+
+.downloadCard {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-lg);
+  padding: 3rem;
+  box-shadow: var(--shadow-md);
+}
+
+.versionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  background: rgba(229, 57, 53, 0.08);
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+}
+
+.downloadInfo h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.downloadActions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.fileSize {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.checksumNote {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Requirements */
+.requirements {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  border: 1px solid var(--border-light);
+}
+
+.requirements h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.requirements ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.requirements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.requirements li svg {
+  color: var(--copper);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.requirements li div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.requirements li strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.requirements li span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Installation Steps */
+.stepsSection {
+  background: var(--bg-secondary);
+}
+
+.installSteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.installStep {
+  text-align: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.installStep:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.installStepNum {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(229, 57, 53, 0.1);
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+.installStep h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.installStep p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 992px) {
+  .downloadCard {
+    grid-template-columns: 1fr;
+  }
+  .installSteps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .installSteps {
+    grid-template-columns: 1fr;
+  }
+  .downloadActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

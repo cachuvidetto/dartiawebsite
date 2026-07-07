@@ -1,0 +1,83 @@
+.main {
+  padding-top: 72px;
+}
+
+.hero {
+  padding: 4rem 0 2rem;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(229, 57, 53, 0.04), transparent 50%);
+}
+
+.hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+
+.subtitle {
+  font-size: 1.15rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.legalContent {
+  padding-top: 2rem;
+}
+
+.legalCard {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-lg);
+  padding: 3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.legalCard h2 {
+  font-size: 1.3rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.legalCard h2:first-of-type {
+  margin-top: 0;
+}
+
+.legalCard p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.legalCard a {
+  color: var(--color-primary);
+}
+
+.legalCard a:hover {
+  text-decoration: underline;
+}
+
+.legalCard ul {
+  margin: 0.5rem 0 1rem 1.5rem;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legalCard li {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.lastUpdated {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .legalCard {
+    padding: 2rem 1.5rem;
+  }
+}
