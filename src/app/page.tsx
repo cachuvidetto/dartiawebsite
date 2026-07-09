@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Download, ArrowRight, Zap, Layers, Activity, BarChart3, Shield, Monitor } from 'lucide-react';
 import styles from './page.module.css';
 
@@ -85,71 +86,17 @@ export default function Home() {
               </div>
             </div>
             
-            {/* Right side - Animated Circuit Visualization */}
+            {/* Right side - Software Screenshot Visual */}
             <div className={styles.heroVisual}>
-              <div className={styles.circuitBoard}>
-                {/* Animated Power Tree */}
-                <div className={styles.powerTree}>
-                  {/* Source */}
-                  <div className={styles.ptSource}>
-                    <div className={styles.ptChip}>
-                      <span className={styles.ptChipLabel}>VIN</span>
-                      <span className={styles.ptChipValue}>12V</span>
-                    </div>
-                  </div>
-
-                  {/* Animated trace from source */}
-                  <div className={styles.ptTraceMain}>
-                    <div className={styles.ptCurrentFlow}></div>
-                  </div>
-
-                  {/* Junction */}
-                  <div className={styles.ptJunction}></div>
-
-                  {/* Branch 1 */}
-                  <div className={styles.ptBranch1}>
-                    <div className={styles.ptTraceBranch}>
-                      <div className={styles.ptCurrentFlow} style={{ animationDelay: '0.5s' }}></div>
-                    </div>
-                    <div className={styles.ptChip} style={{ borderColor: '#4caf50' }}>
-                      <span className={styles.ptChipLabel}>Buck</span>
-                      <span className={styles.ptChipValue}>5V0</span>
-                    </div>
-                    <div className={styles.ptTraceBranch}>
-                      <div className={styles.ptCurrentFlow} style={{ animationDelay: '1s' }}></div>
-                    </div>
-                    <div className={styles.ptChip} style={{ borderColor: '#4fc3f7' }}>
-                      <span className={styles.ptChipLabel}>MCU</span>
-                      <span className={styles.ptChipValue}>200mA</span>
-                    </div>
-                  </div>
-
-                  {/* Branch 2 */}
-                  <div className={styles.ptBranch2}>
-                    <div className={styles.ptTraceBranch}>
-                      <div className={styles.ptCurrentFlow} style={{ animationDelay: '0.8s' }}></div>
-                    </div>
-                    <div className={styles.ptChip} style={{ borderColor: '#ff9800' }}>
-                      <span className={styles.ptChipLabel}>LDO</span>
-                      <span className={styles.ptChipValue}>3V3</span>
-                    </div>
-                    <div className={styles.ptTraceBranch}>
-                      <div className={styles.ptCurrentFlow} style={{ animationDelay: '1.3s' }}></div>
-                    </div>
-                    <div className={styles.ptChip} style={{ borderColor: '#e53935' }}>
-                      <span className={styles.ptChipLabel}>LED</span>
-                      <span className={styles.ptChipValue}>50mA</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Power meter overlay */}
-                <div className={styles.powerMeter}>
-                  <div className={styles.powerMeterBar}>
-                    <div className={styles.powerMeterFill}></div>
-                  </div>
-                  <span>Total: 1.25W</span>
-                </div>
+              <div className={styles.screenshotContainer}>
+                <Image
+                  src="/demo1.webp"
+                  alt="PowerFlow Studio Screenshot"
+                  width={600}
+                  height={380}
+                  priority
+                  className={styles.heroScreenshot}
+                />
               </div>
             </div>
           </div>
@@ -239,10 +186,12 @@ export default function Home() {
               </Link>
             </div>
             <div className={styles.videoWrapper}>
-              <div className={styles.videoPlaceholder}>
-                <div className={styles.playButton}></div>
-                <span>Watch Demo</span>
-              </div>
+              <video
+                src="/hero-video.mp4"
+                controls
+                className={styles.videoPlayer}
+                poster="/demo1.webp"
+              />
             </div>
           </div>
         </div>

@@ -49,7 +49,7 @@
   background: linear-gradient(90deg, transparent, var(--current-blue), transparent);
   box-shadow: 0 0 8px var(--current-blue), 0 0 16px var(--current-glow);
   border-radius: 2px;
-  animation: currentFlowH 4s linear infinite;
+  animation: none;
 }
 
 @keyframes currentFlowH {
@@ -66,7 +66,7 @@
   background: linear-gradient(180deg, transparent, var(--current-blue), transparent);
   box-shadow: 0 0 8px var(--current-blue), 0 0 16px var(--current-glow);
   border-radius: 2px;
-  animation: currentFlowV 4s linear infinite;
+  animation: none;
 }
 
 @keyframes currentFlowV {
@@ -84,7 +84,7 @@
   border-radius: 50%;
   background: radial-gradient(circle, var(--copper-bright), var(--copper));
   box-shadow: 0 0 4px var(--copper), 0 0 8px var(--copper-glow);
-  animation: padPulse 5s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes padPulse {
@@ -128,7 +128,7 @@
 /* ---- Hero Grid ---- */
 .heroGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.3fr;
   gap: 4rem;
   align-items: center;
   position: relative;
@@ -137,6 +137,12 @@
 
 .heroContent {
   max-width: 600px;
+}
+
+.heroContent h1 {
+  font-size: 2.8rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .badge {
@@ -204,19 +210,29 @@
   position: relative;
 }
 
-.circuitBoard {
+.screenshotContainer {
   background: var(--bg-primary);
   border-radius: 16px;
   border: 1px solid var(--border-light);
-  padding: 2rem;
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(200, 117, 51, 0.08);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-lg), 0 0 25px rgba(229, 57, 53, 0.08);
   position: relative;
   overflow: hidden;
-  background-image:
-    linear-gradient(rgba(200, 117, 51, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 117, 51, 0.04) 1px, transparent 1px);
-  background-size: 15px 15px;
-  background-color: var(--bg-primary);
+  transition: all 0.3s ease;
+}
+
+.screenshotContainer:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl), 0 0 35px rgba(229, 57, 53, 0.15);
+  border-color: rgba(229, 57, 53, 0.3);
+}
+
+.heroScreenshot {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
 }
 
 /* Power Tree */
@@ -461,7 +477,7 @@
 
 .videoGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.3fr;
   gap: 4rem;
   align-items: center;
 }
@@ -494,57 +510,24 @@
   width: 100%;
 }
 
-.videoPlaceholder {
+.videoPlayer {
   width: 100%;
   aspect-ratio: 16/9;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-light);
   border-radius: var(--border-radius-lg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  cursor: pointer;
+  border: 1px solid var(--border-light);
+  background: var(--bg-tertiary);
+  box-shadow: var(--shadow-lg), 0 0 25px rgba(229, 57, 53, 0.04);
+  display: block;
+  outline: none;
   transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  background-image:
-    linear-gradient(rgba(200, 117, 51, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 117, 51, 0.03) 1px, transparent 1px);
-  background-size: 12px 12px;
-  background-color: var(--bg-tertiary);
+  object-fit: cover;
 }
 
-.videoPlaceholder:hover {
-  border-color: var(--copper);
-  box-shadow: var(--shadow-md);
+.videoPlayer:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-xl), 0 0 30px rgba(229, 57, 53, 0.12);
 }
 
-.playButton {
-  width: 72px;
-  height: 72px;
-  background: linear-gradient(135deg, var(--color-primary), #c62828);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 20px rgba(229, 57, 53, 0.3);
-  transition: transform 0.3s;
-}
-
-.videoPlaceholder:hover .playButton {
-  transform: scale(1.1);
-}
-
-.playButton::after {
-  content: '';
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-  border-left: 20px solid white;
-  margin-left: 5px;
-}
 
 
 /* ============================================
